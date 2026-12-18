@@ -1,11 +1,11 @@
-# Keychain Vault
+# Keyclip
 
-Local-first developer credential capture & encrypted vault for Linux.
+Local-first developer credential capture & encrypted vault for Linux (`keyclip.dev`).
 
 - **Chrome Extension (Manifest V3):** Captures copied secrets and surrounding DOM context, sending them strictly to `127.0.0.1:49152`.
 - **Local Daemon (FastAPI):** Filters high-entropy strings, runs a 0ms regex fast-path for known prefixes, redacts values before calling local Ollama (`llama3.2:3b`), and encrypts records in SQLCipher.
-- **Linux Keyring Integration:** Stores the SQLCipher master key inside your desktop keyring (`secretstorage` / GNOME Keyring / KWallet) and locks `~/.local/share/keychain-vault/vault.db` to `0600`.
-- **CLI (`cli.py`):** List secrets, inject them directly into child processes in memory (`run`), and create/restore passphrase-encrypted `.kvbackup` snapshots.
+- **Linux Keyring Integration:** Stores the SQLCipher master key inside your desktop keyring (`secretstorage` / GNOME Keyring / KWallet) and locks `~/.local/share/keyclip/vault.db` to `0600`.
+- **CLI (`cli.py`):** List secrets, inject them directly into child processes in memory (`run`), and create/restore passphrase-encrypted `.kcbackup` snapshots.
 
 ## Quick Start
 
@@ -23,7 +23,7 @@ Local-first developer credential capture & encrypted vault for Linux.
    pip install -r requirements.txt
    ```
 
-3. Start the daemon (or install `systemd/keychain-vault.service`):
+3. Start the daemon (or install `systemd/keyclip.service`):
    ```bash
    uvicorn main:app --host 127.0.0.1 --port 49152
    ```
@@ -38,5 +38,5 @@ Local-first developer credential capture & encrypted vault for Linux.
    python cli.py list
    python cli.py run stripe -- env | grep STRIPE
    python cli.py backup
-   python cli.py restore ~/keychain-vault-YYYYMMDD-HHMMSS.kvbackup
+   python cli.py restore ~/keyclip-YYYYMMDD-HHMMSS.kcbackup
    ```

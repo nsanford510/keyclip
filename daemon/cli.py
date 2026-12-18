@@ -11,7 +11,7 @@ from vault import (
     restore_encrypted_backup,
 )
 
-app = typer.Typer(help="Keychain Vault CLI")
+app = typer.Typer(help="Keyclip CLI")
 
 
 @app.command("list")
@@ -61,7 +61,7 @@ def backup_vault(
     """Export an encrypted, password-protected snapshot of the vault."""
     if output is None:
         timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        output = Path.home() / f"keychain-vault-{timestamp}.kvbackup"
+        output = Path.home() / f"keyclip-{timestamp}.kcbackup"
 
     passphrase = typer.prompt("Enter backup encryption passphrase", hide_input=True)
     confirm = typer.prompt("Confirm passphrase", hide_input=True)
@@ -75,14 +75,14 @@ def backup_vault(
 
 @app.command("restore")
 def restore_vault(
-    backup_file: Path = typer.Argument(..., help="Path to the .kvbackup file"),
+    backup_file: Path = typer.Argument(..., help="Path to the .kcbackup file"),
     overwrite: bool = typer.Option(
         False,
         "--overwrite",
         help="Replace existing vault instead of merging missing secrets",
     ),
 ):
-    """Restore secrets from an encrypted .kvbackup snapshot."""
+    """Restore secrets from an encrypted .kcbackup snapshot."""
     passphrase = typer.prompt("Enter backup decryption passphrase", hide_input=True)
     try:
         count = restore_encrypted_backup(backup_file, passphrase, overwrite=overwrite)

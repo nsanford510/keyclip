@@ -1,13 +1,13 @@
-# Keychain Vault — Open-Core Roadmap
+# Keyclip — Open-Core Roadmap
 
 ## Phase 1: Core Reliability & Portability
 
 Goal: Make the local daemon, encrypted vault, and CLI rock-solid, self-contained, and safe across machine migrations.
 
-- [x] **Cross-Machine Portable Backups (`kv backup` / `kv restore`)**
-  - Re-key temporary snapshots via `sqlcipher_export` using the user-supplied backup passphrase so `.kvbackup` files restore on a brand-new machine without needing the old keyring.
+- [x] **Cross-Machine Portable Backups (`keyclip backup` / `keyclip restore`)**
+  - Re-key temporary snapshots via `sqlcipher_export` using the user-supplied backup passphrase so `.kcbackup` files restore on a brand-new machine without needing the old keyring.
 - [ ] **Auto-Provisioned `BRIDGE_TOKEN`**
-  - Generate a cryptographically random `BRIDGE_TOKEN` on first daemon boot (`~/.local/share/keychain-vault/bridge.token`, mode `0600`) and display/copy it during setup so users never run with the default placeholder token.
+  - Generate a cryptographically random `BRIDGE_TOKEN` on first daemon boot (`~/.local/share/keyclip/bridge.token`, mode `0600`) and display/copy it during setup so users never run with the default placeholder token.
 - [ ] **Expanded Regex Fast-Path Rules**
   - Add zero-latency detection rules for Supabase (`sbp_`), Twilio (`SK...` / `AC...`), Cloudflare, Vercel, Resend (`re_`), SendGrid (`SG.`), Hugging Face (`hf_`), and PEM/SSH private key headers.
 - [ ] **Smart Pairing & Collision Handling**
@@ -17,13 +17,13 @@ Goal: Make the local daemon, encrypted vault, and CLI rock-solid, self-contained
 
 Goal: Eliminate every reason to open a plaintext `.env` file or browser dashboard during daily development.
 
-- [ ] **Interactive Search & Auto-Wiping Clipboard (`kv copy`)**
+- [ ] **Interactive Search & Auto-Wiping Clipboard (`keyclip copy`)**
   - Fuzzy-search secrets via built-in prompt or optional `fzf` picker, copy the selected value to Wayland (`wl-copy`) or X11 (`xclip`), and automatically wipe the clipboard after 15 seconds.
-- [ ] **Repo Auto-Injection (`.kv.toml` & `kv run`)**
-  - Support a non-sensitive `.kv.toml` manifest inside Git repos (mapping `project_group` and required variable names) so `kv run -- npm run dev` injects the right keys without passing the project name.
-- [ ] **Manual Secret Management (`kv add` / `kv edit` / `kv rm`)**
+- [ ] **Repo Auto-Injection (`.keyclip.toml` & `keyclip run`)**
+  - Support a non-sensitive `.keyclip.toml` manifest inside Git repos (mapping `project_group` and required variable names) so `keyclip run -- npm run dev` injects the right keys without passing the project name.
+- [ ] **Manual Secret Management (`keyclip add` / `keyclip edit` / `keyclip rm`)**
   - Insert secrets not copied from Chrome (e.g., database URLs, SSH passphrases), rename auto-generated `env_var` labels, or delete stale keys.
-- [ ] **Time-Limited `.env` Export (`kv export --ttl`)**
+- [ ] **Time-Limited `.env` Export (`keyclip export --ttl`)**
   - Escape hatch for tools/IDEs requiring a `.env` file on disk, with `--ttl` to auto-shred the file after a set duration.
 
 ## Phase 3: Local Management API & Extension Polish

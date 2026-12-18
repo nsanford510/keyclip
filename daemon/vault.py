@@ -139,7 +139,7 @@ def create_encrypted_backup(output_path: Path, passphrase: str) -> Path:
 
 
 def restore_encrypted_backup(backup_path: Path, passphrase: str, overwrite: bool = False) -> int:
-    """Decrypts a .kvbackup file and merges or replaces the local vault."""
+    """Decrypts a .kcbackup file and merges or replaces the local vault."""
     if not passphrase:
         raise ValueError("Backup passphrase must not be empty.")
 

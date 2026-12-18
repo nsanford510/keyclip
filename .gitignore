@@ -14,7 +14,7 @@ __pycache__/
 *.db-journal
 *.db-wal
 *.db-shm
-*.kvbackup
+*.kcbackup
 .env
 .env.*
 bridge.token

@@ -1,5 +1,5 @@
 const DAEMON_URL = "http://127.0.0.1:49152/capture";
-// Match this token with VAULT_BRIDGE_TOKEN in daemon/config.py
+// Match this token with KEYCLIP_BRIDGE_TOKEN in daemon/config.py
 const BRIDGE_TOKEN = "local-dev-bridge-secret-change-me";
 
 chrome.runtime.onMessage.addListener((message) => {

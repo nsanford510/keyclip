@@ -6,7 +6,7 @@ from detector import looks_like_secret, match_fast_path, domain_to_project_slug
 from classifier import classify_with_ollama
 from vault import save_secret
 
-app = FastAPI(title="Keychain Vault Local Daemon")
+app = FastAPI(title="Keyclip Local Daemon")
 
 
 class CapturePayload(BaseModel):

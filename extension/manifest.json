@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Keychain Vault Capture",
+  "name": "Keyclip Capture",
   "version": "0.1.0",
   "description": "Captures copied secrets and DOM context for local encrypted storage.",
   "permissions": ["activeTab"],
