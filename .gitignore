@@ -1,0 +1,28 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Vault data, backups, secrets & local tokens
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.kvbackup
+.env
+.env.*
+bridge.token
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
